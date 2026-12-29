@@ -11,7 +11,6 @@ from ed_schema.adapters.driven.validator import (
     JsonSchemaParserAdapter,
     RegexHeaderValidatorAdapter,
 )
-from ed_schema.adapters.driving.cli_health import CliHealthAdapter
 from ed_schema.adapters.driving.schema_engine import SchemaEngine
 from ed_schema.core.domain.models import SchemaDescriptor, SchemaKey
 from ed_schema.core.ports.driven.datamodel_generator_port import (
@@ -114,10 +113,6 @@ class Container:
     # -------------------------------------------------------------------------
     # Driving Adapter Builders
     # -------------------------------------------------------------------------
-    def build_cli_health_adapter(self) -> CliHealthAdapter:
-        """Instantiates driving health adapter with injected use case."""
-        return CliHealthAdapter(health_service=self.build_health_use_case())
-
     def build_schema_engine(self) -> SchemaEngine:
         """Builds unified SchemaEngine driving facade with all wired use cases."""
         register_uc = self.build_register_schema_use_case()
